@@ -1,0 +1,7 @@
+carbon_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/carbon.duckdb
+      threads: 4

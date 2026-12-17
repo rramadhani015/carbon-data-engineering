@@ -1,0 +1,32 @@
+name: Carbon Data Pipeline CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Python ingestion to DuckDB
+        run: python ingestion/fetch_emissions.py
+
+      - name: Run dbt build (models + tests)
+        working-directory: dbt_project
+        run: dbt build --profiles-dir .

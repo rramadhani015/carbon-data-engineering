@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: dim_country
+    description: "Country dimension table keyed by 3-letter ISO code."
+    columns:
+      - name: iso_code
+        tests:
+          - not_null
+          - unique
+      - name: country_name
+        tests:
+          - not_null
+
+  - name: fct_emissions
+    description: "Fact table of annual national CO2 emissions and intensity metrics."
+    columns:
+      - name: emission_id
+        tests:
+          - not_null
+          - unique
+      - name: iso_code
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_country')
+                field: iso_code
+      - name: emission_year
+        tests:
+          - not_null

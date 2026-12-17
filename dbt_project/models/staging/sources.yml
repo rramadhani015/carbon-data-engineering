@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: owid_co2
+        description: "Raw Our World in Data CO2 and greenhouse gas emissions dataset."
